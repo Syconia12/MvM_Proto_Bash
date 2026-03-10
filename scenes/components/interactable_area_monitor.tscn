@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://b1o4i6b4aekhd"]
+
+[ext_resource type="Script" uid="uid://jej3vw8y3lb4" path="res://scripts/components/interactable_area_monitor.gd" id="1_xawdj"]
+
+[node name="interactable monitor" type="Area2D" unique_id=906006069]
+collision_layer = 0
+collision_mask = 1048576
+script = ExtResource("1_xawdj")

@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://caf6m6ppsodgc"]
+
+[ext_resource type="Script" uid="uid://b7vhid50t0kpo" path="res://scripts/levels/loaders/starting_area.gd" id="1_b2cq8"]
+[ext_resource type="Resource" uid="uid://bxvmtbl4aea5h" path="res://resources/level_state/starting_area.tres" id="2_cnc6m"]
+[ext_resource type="Script" uid="uid://buwlb05lgmiya" path="res://scripts/entities/door.gd" id="2_v4jxr"]
+
+[node name="starting_area" type="Node2D" unique_id=102526327]
+script = ExtResource("1_b2cq8")
+state = ExtResource("2_cnc6m")
+
+[node name="Door" type="ColorRect" parent="." unique_id=42796680]
+offset_left = 507.0
+offset_top = 216.0
+offset_right = 547.0
+offset_bottom = 256.0
+color = Color(0, 1, 0, 1)
+script = ExtResource("2_v4jxr")
+next_scene = "uid://bc7g5jc2px2qp"
+
+[node name="ButtonOne" type="Button" parent="." unique_id=550904223]
+offset_left = 479.0
+offset_top = 406.0
+offset_right = 577.0
+offset_bottom = 437.0
+text = "Button One"
+
+[connection signal="gui_input" from="Door" to="Door" method="_on_gui_input"]
+[connection signal="pressed" from="ButtonOne" to="." method="_on_button_one_pressed"]

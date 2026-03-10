@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://b7hb0t01iudvf"]
+
+[ext_resource type="Script" uid="uid://dae1ye8eeaerm" path="res://scripts/states/entity_states/player_states/player_jump.gd" id="1_5rwax"]
+
+[node name="Player_Jump" type="Node" unique_id=643728206]
+script = ExtResource("1_5rwax")

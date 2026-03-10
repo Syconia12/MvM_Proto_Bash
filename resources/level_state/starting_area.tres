@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="LevelState" format=3 uid="uid://bxvmtbl4aea5h"]
+
+[ext_resource type="Script" uid="uid://c6idj5riph264" path="res://resources/level_state/level_state.gd" id="1_r6d17"]
+
+[resource]
+script = ExtResource("1_r6d17")
+flags = 3
+metadata/_custom_type_script = "uid://c6idj5riph264"

@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://7a4y06fyvxah"]
+
+[ext_resource type="Script" uid="uid://b7ywijf6qt16d" path="res://scripts/states/entity_states/player_states/player_falling.gd" id="1_37rs3"]
+
+[node name="Player_Falling" type="Node" unique_id=1399825755]
+script = ExtResource("1_37rs3")

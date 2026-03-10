@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://bc7g5jc2px2qp"]
+
+[ext_resource type="Script" uid="uid://buwlb05lgmiya" path="res://scripts/entities/door.gd" id="1_al8dt"]
+[ext_resource type="Script" uid="uid://ccv1d7v8kkuyd" path="res://scripts/levels/loaders/gift_shop.gd" id="1_ee52c"]
+[ext_resource type="Resource" uid="uid://b5a2c6hbj728b" path="res://resources/level_state/gift_shop.tres" id="2_ee52c"]
+
+[node name="gift shop" type="Node2D" unique_id=987449921]
+script = ExtResource("1_ee52c")
+state = ExtResource("2_ee52c")
+
+[node name="Door" type="ColorRect" parent="." unique_id=1702034622]
+offset_left = 507.0
+offset_top = 216.0
+offset_right = 547.0
+offset_bottom = 256.0
+color = Color(0, 1, 1, 1)
+script = ExtResource("1_al8dt")
+next_scene = "uid://caf6m6ppsodgc"
+
+[node name="ButtonTwo" type="Button" parent="." unique_id=603114362]
+offset_left = 480.0
+offset_top = 368.0
+offset_right = 578.0
+offset_bottom = 399.0
+text = "Button Two"
+
+[connection signal="gui_input" from="Door" to="Door" method="_on_gui_input"]
+[connection signal="pressed" from="ButtonTwo" to="." method="_on_button_two_pressed"]

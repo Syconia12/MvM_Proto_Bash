@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://c72ldgtmxmd8v"]
+
+[ext_resource type="Texture2D" uid="uid://d3qc2kwla8iv3" path="res://debug/assets/sprites/slime_green.png" id="1_ss340"]
+[ext_resource type="Script" uid="uid://b6jxgc2j5yie3" path="res://debug/scripts/npc.gd" id="1_xt8dl"]
+[ext_resource type="PackedScene" uid="uid://buyf2hqdvb2jb" path="res://scenes/components/interactable_area.tscn" id="3_17num"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mlhll"]
+atlas = ExtResource("1_ss340")
+region = Rect2(0, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xt8dl"]
+atlas = ExtResource("1_ss340")
+region = Rect2(24, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_17num"]
+atlas = ExtResource("1_ss340")
+region = Rect2(48, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5s3ii"]
+atlas = ExtResource("1_ss340")
+region = Rect2(72, 24, 24, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_lbbev"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mlhll")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xt8dl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_17num")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5s3ii")
+}],
+"loop": true,
+"name": &"default",
+"speed": 7.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5s3ii"]
+size = Vector2(40, 23)
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=390244874 node_paths=PackedStringArray("interactable_area")]
+script = ExtResource("1_xt8dl")
+interactable_area = NodePath("InteractableArea")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1653913085]
+sprite_frames = SubResource("SpriteFrames_lbbev")
+autoplay = "default"
+frame = 2
+frame_progress = 0.2968721
+
+[node name="InteractableArea" parent="." unique_id=1570940851 instance=ExtResource("3_17num")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractableArea" unique_id=931934865]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_5s3ii")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1614058100]
+visible = false
+offset_left = -40.000004
+offset_top = -47.0
+offset_right = 66.0
+offset_bottom = -1.0
+scale = Vector2(0.75, 0.75)
+text = "Please find key"
+horizontal_alignment = 1

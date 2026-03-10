@@ -1,0 +1,104 @@
+[gd_scene format=4 uid="uid://c4beb76n81w4e"]
+
+[ext_resource type="Script" uid="uid://q5n6y8f7buta" path="res://scripts/states/state_manager.gd" id="2_hfj4r"]
+[ext_resource type="Script" uid="uid://b2wefrfgtktcd" path="res://debug/scenes/button.gd" id="2_lbhrr"]
+[ext_resource type="PackedScene" uid="uid://4h6j2g615twe" path="res://debug/scenes/Player.tscn" id="2_lnu2h"]
+[ext_resource type="Texture2D" uid="uid://d3imdfyl8185e" path="res://debug/assets/sprites/world_tileset.png" id="2_yqjtg"]
+[ext_resource type="Script" uid="uid://kubqlgswdo8h" path="res://scripts/states/entity_states/player_states/player_idle.gd" id="4_mxgbb"]
+[ext_resource type="Script" uid="uid://bm6ccgrduck0" path="res://scripts/states/entity_states/player_states/player_move.gd" id="5_2i21y"]
+[ext_resource type="Script" uid="uid://dae1ye8eeaerm" path="res://scripts/states/entity_states/player_states/player_jump.gd" id="6_hucjl"]
+[ext_resource type="Script" uid="uid://b7ywijf6qt16d" path="res://scripts/states/entity_states/player_states/player_falling.gd" id="7_u8tkf"]
+[ext_resource type="Script" uid="uid://b0r1w8k70mlm" path="res://scripts/states/entity_states/player_states/player_dash.gd" id="8_yhogo"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lnu2h"]
+texture = ExtResource("2_yqjtg")
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:0/0 = 0
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+4:0/0 = 0
+4:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+5:0/0 = 0
+5:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+6:0/0 = 0
+6:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+7:0/0 = 0
+7:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+8:0/0 = 0
+8:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+8:1/0 = 0
+8:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+7:1/0 = 0
+7:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+6:1/0 = 0
+6:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+5:1/0 = 0
+5:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+4:1/0 = 0
+4:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:1/0 = 0
+3:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:1/0 = 0
+2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:10/0 = 0
+0:9/0 = 0
+3:7/size_in_atlas = Vector2i(1, 2)
+3:7/0 = 0
+2:4/size_in_atlas = Vector2i(3, 3)
+2:4/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_lbhrr"]
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_lnu2h")
+
+[node name="Node2D" type="Node2D" unique_id=1067706585]
+
+[node name="Player" parent="." unique_id=377034938 instance=ExtResource("2_lnu2h")]
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=407660087]
+position = Vector2(-1, -7)
+zoom = Vector2(4, 4)
+position_smoothing_enabled = true
+
+[node name="Button" type="Button" parent="Player" unique_id=319507717]
+offset_left = 29.0
+offset_top = -82.0
+offset_right = 126.0
+offset_bottom = -51.0
+focus_mode = 0
+text = "Not injured"
+script = ExtResource("2_lbhrr")
+
+[node name="State_Manager" type="Node" parent="Player" unique_id=1465598111 node_paths=PackedStringArray("parent_entity", "initial_state")]
+script = ExtResource("2_hfj4r")
+parent_entity = NodePath("..")
+initial_state = NodePath("Player_Idle")
+
+[node name="Player_Idle" type="Node" parent="Player/State_Manager" unique_id=1111587362]
+script = ExtResource("4_mxgbb")
+
+[node name="Player_Move" type="Node" parent="Player/State_Manager" unique_id=512148350]
+script = ExtResource("5_2i21y")
+
+[node name="Player_Jump" type="Node" parent="Player/State_Manager" unique_id=1550631337]
+script = ExtResource("6_hucjl")
+
+[node name="Player_Falling" type="Node" parent="Player/State_Manager" unique_id=1453193817]
+script = ExtResource("7_u8tkf")
+JUMP_FORCE = null
+MAX_SPEED = null
+
+[node name="Player_Dash" type="Node" parent="Player/State_Manager" unique_id=2099150927]
+script = ExtResource("8_yhogo")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1011855467]
+tile_map_data = PackedByteArray("AAD8/wAAAAAAAAAAAAD9/wAAAAAAAAAAAAD+/wAAAAAAAAAAAAD//wAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAACAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAFAAAAAAAAAAAAAAD8/wEAAAABAAAAAAD9/wEAAAABAAAAAAD+/wEAAAABAAAAAAD//wEAAAABAAAAAAAAAAEAAAABAAAAAAABAAEAAAABAAAAAAACAAEAAAABAAAAAAADAAEAAAABAAAAAAAEAAEAAAABAAAAAAAFAAEAAAABAAAAAAAFAAIAAAABAAAAAAAEAAIAAAABAAAAAAADAAIAAAABAAAAAAACAAIAAAABAAAAAAABAAIAAAABAAAAAAAAAAIAAAABAAAAAAD//wIAAAABAAAAAAD+/wIAAAABAAAAAAD9/wIAAAABAAAAAAD8/wIAAAABAAAAAAD8/wMAAAABAAAAAAD9/wMAAAABAAAAAAD+/wMAAAABAAAAAAD//wMAAAABAAAAAAAAAAMAAAABAAAAAAABAAMAAAABAAAAAAACAAMAAAABAAAAAAADAAMAAAABAAAAAAAEAAMAAAABAAAAAAAFAAMAAAABAAAAAAD7/wAAAAAAAAAAAAD6/wAAAAAAAAAAAAD5/wAAAAAAAAAAAAD4/wAAAAAAAAAAAAD3/wAAAAAAAAAAAAD3/wEAAAABAAAAAAD4/wEAAAABAAAAAAD5/wEAAAABAAAAAAD6/wEAAAABAAAAAAD7/wEAAAABAAAAAAD7/wIAAAABAAAAAAD6/wIAAAABAAAAAAD6/wMAAAABAAAAAAD5/wMAAAABAAAAAAD5/wIAAAABAAAAAAD4/wIAAAABAAAAAAD3/wIAAAABAAAAAAD3/wMAAAABAAAAAAD4/wMAAAABAAAAAAD7/wMAAAABAAAAAAAGAAAAAAAAAAAAAAAHAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAJAAAAAAAAAAAAAAAKAAAAAAAAAAAAAAALAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAANAAAAAAAAAAAAAAAOAAAAAAAAAAAAAAAPAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAARAAAAAAAAAAAAAAAGAAMAAAABAAAAAAAGAAIAAAABAAAAAAAHAAIAAAABAAAAAAAHAAEAAAABAAAAAAAIAAEAAAABAAAAAAAGAAEAAAABAAAAAAAJAAEAAAABAAAAAAAKAAEAAAABAAAAAAALAAEAAAABAAAAAAAMAAEAAAABAAAAAAANAAEAAAABAAAAAAAOAAEAAAABAAAAAAAPAAEAAAABAAAAAAAQAAEAAAABAAAAAAARAAEAAAABAAAAAAARAAIAAAABAAAAAAARAAMAAAABAAAAAAAQAAMAAAABAAAAAAAPAAMAAAABAAAAAAAOAAIAAAABAAAAAAANAAIAAAABAAAAAAAMAAIAAAABAAAAAAALAAIAAAABAAAAAAAKAAIAAAABAAAAAAAJAAIAAAABAAAAAAAIAAIAAAABAAAAAAAHAAMAAAABAAAAAAAIAAMAAAABAAAAAAAJAAMAAAABAAAAAAAKAAMAAAABAAAAAAALAAMAAAABAAAAAAAMAAMAAAABAAAAAAANAAMAAAABAAAAAAAOAAMAAAABAAAAAAAPAAIAAAABAAAAAAAQAAIAAAABAAAAAAA=")
+tile_set = SubResource("TileSet_lbhrr")
